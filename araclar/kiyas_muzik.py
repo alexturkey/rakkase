@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import soundfile as sf
 
-GIZLI = 0x08000000
+GIZLI = 0x08000000 if os.name == "nt" else 0
 
 
 def lufs(yol):

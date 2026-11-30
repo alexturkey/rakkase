@@ -24,6 +24,8 @@ from contextlib import ExitStack, contextmanager
 
 _AYAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ayarlar.json"), encoding="utf-8"))
 ACE = os.environ.get("RAKKASE_ACE", _AYAR["ace_kok"])
+# gpu_profil "buyuk": 24 GB ve uzeri kartlarda katman katman tasima yok (tek parca fp32). null ya da "4gb" = eski yol, ayni cikti.
+BUYUK = str(_AYAR.get("gpu_profil") or "4gb").lower() in ("buyuk", "large")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kart_kural  # noqa: E402  saf Python: kart adina gore kurallar (VAE fp32 yamasi)
 sys.path.insert(0, ACE)
@@ -421,7 +423,7 @@ def main():
     dit = AceStepHandler()
     msg, ok = asama("initialize_service(toplam)", lambda: dit.initialize_service(
         project_root=ACE, config_path="acestep-v15-turbo", device="cuda",
-        offload_to_cpu=True, offload_dit_to_cpu=True,
+        offload_to_cpu=not BUYUK, offload_dit_to_cpu=not BUYUK,
         quantization=None))  # akisli yukleyici decoder'i zaten int8 yukler
     if not ok:
         print("baslatma basarisiz:", msg, flush=True)
@@ -470,7 +472,8 @@ def main():
             return decoder_tasi(device)
         return rtd_once(m, device, dtype)
 
-    dit._recursive_to_device = rtd_yerlesik
+    if not BUYUK:
+        dit._recursive_to_device = rtd_yerlesik
     dit.offload_dit_to_cpu = False  # paketin kalici yolu: ilk parcada decoder GPU'ya, sonra kalir
 
     pc_orig = model.prepare_condition
@@ -566,10 +569,11 @@ def main():
     # prepare_condition icinde sirayla encoder (608 M -> 2,4 GB fp32), tokenizer (105 M), detokenizer (105 M) cagrilir;
     # her biri yalniz kendi cagrisi sirasinda GPU'da olur (encoder tek basina 2,4 GB; ucu birden 3,3 GB + gecici fp16 1,6 GB sigmaz).
     GERI = {}
-    gpu_sarili(model.encoder, "encoder")
-    gpu_sarili(model.tokenizer, "tokenizer")
-    gpu_sarili(model.detokenizer, "detokenizer")
-    gpu_sarili(dit.text_encoder, "text_encoder")
+    if not BUYUK:  # buyuk profilde kanca kurulmaz: .data ile cihaz degistirme torch 2.10+ ta hata verir
+        gpu_sarili(model.encoder, "encoder")
+        gpu_sarili(model.tokenizer, "tokenizer")
+        gpu_sarili(model.detokenizer, "detokenizer")
+        gpu_sarili(dit.text_encoder, "text_encoder")
 
     def pc_gpu(*a, **k):
         """prepare_condition GPU'da, referans yolla ayni cekirdekler: kosul modulleri gpu_sarili ile katman katman gelip gider,
@@ -580,7 +584,8 @@ def main():
         print(f"KOSUL prepare_condition toplam: {time.time() - t:.1f} sn, RSS {rss_mb():.0f} MB", flush=True)
         return out
 
-    model.prepare_condition = pc_gpu
+    if not BUYUK:
+        model.prepare_condition = pc_gpu
 
     ctx_once = dit._load_model_context
 
@@ -598,7 +603,12 @@ def main():
         with ctx_once(model_name):
             yield
 
-    dit._load_model_context = ctx_yerlesik
+    if not BUYUK:
+        dit._load_model_context = ctx_yerlesik
+    else:  # buyuk profil: model bir kez GPU'ya; hesap fp32 kalir (kalite degismezi)
+        asama("GPU'ya tasima (buyuk profil: tek parca fp32)", lambda: (
+            rtd_once(model, dit.device, torch.float32), rtd_once(dit.vae, dit.device, torch.float32),
+            rtd_once(dit.text_encoder, dit.device, torch.float32)))
 
     # --- uretim kancalari
     adim = {"n": 0, "sn": 0.0}

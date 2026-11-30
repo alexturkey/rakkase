@@ -4,6 +4,8 @@ English first, Türkçe below. Full story with every wall we hit: [`docs/KURULUM
 
 ## English
 
+**Linux + AMD ROCm (experimental, measured on one card):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; see [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). The Windows flow below is unchanged and is still the only proven one.
+
 **Two ways.** (A) the easy way: double-click `kur.cmd`. (B) by hand, below, for advanced users or when the script stops and you want to see each step.
 
 **A. `kur.cmd` (recommended).** Extract the repository into a short folder without spaces (for example a folder named `rk` at the top of a drive). Double-click `kur.cmd`; to see a report first, run `kur.cmd -Kuru` in a terminal. Install git, uv and Python 3 first (`winget install --id Git.Git -e`, `winget install --id=astral-sh.uv -e`, `winget install --id Python.Python.3.12 -e`; they are not installed for you; `python` must work in a new terminal: the Microsoft Store "python" alias is not Python). You need an NVIDIA GPU (4 GB or more) and about 25 GiB free disk. It checks git, uv, driver, disk and VRAM, installs ACE-Step 1.5 at the tested commit, downloads the model files (about 6.4 GB, from `huggingface.co/ACE-Step` and `huggingface.co/Qwen`, with sha256 checks) and writes `ayarlar.json` with your `ace_kok`. Run it again after an interruption: it continues. **Already have an ACE-Step folder?** `kur.cmd` detects it and does not install it again; if it does not, put your folder into `ace_kok` in `ayarlar.json` by hand (step B5). An error prints `HATA: [RK-E-...]`: see `docs/SIK_HATALAR.md`. Windows may warn about a file downloaded from the internet: read `scripts\kur.ps1` first; do not run it as administrator. Status of the scripts: [not yet verified end to end on an empty machine].
@@ -30,6 +32,8 @@ Rakkase is a thin layer on top of ACE-Step 1.5. So you install ACE-Step once, th
 Measured: one clean-folder install ran to HAZIR in 32 min 6 s (uv downloads 13 min 50 s, package install 3 min 34 s, models about 14 min) and the GPU test passed [measured: maintainers, models copied from a local copy]. Not verified: the HuggingFace download itself and a machine without git/uv [not yet verified]. If a step fails, open a Bug report: the exit code and the first 20 lines of output (with your folder names replaced by `<RAKKASE>` and `<ACE_KOK>`).
 
 ## Türkçe
+
+**Linux + AMD ROCm (deneysel, tek kartta ölçüldü):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). Aşağıdaki Windows akışı değişmedi ve hâlâ kanıtlanmış tek yol.
 
 **İki yol.** (A) kolay yol: `kur.cmd`'ye çift tıklayın. (B) elle (aşağıda), ileri düzey ya da betik durunca her adımı görmek isterseniz.
 
