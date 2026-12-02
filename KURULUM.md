@@ -4,7 +4,7 @@ English first, Türkçe below. Full story with every wall we hit: [`docs/KURULUM
 
 ## English
 
-**Linux + AMD ROCm (experimental, measured on one card):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; see [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). The Windows flow below is unchanged and is still the only proven one.
+**Linux + AMD ROCm (experimental; one contributor reported a run on one card, the maintainers did not repeat it, and the script itself was not run end to end, its steps were run by hand):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; see [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). The Windows flow below is unchanged and is still the only proven one.
 
 **Two ways.** (A) the easy way: double-click `kur.cmd`. (B) by hand, below, for advanced users or when the script stops and you want to see each step.
 
@@ -33,7 +33,7 @@ Measured: one clean-folder install ran to HAZIR in 32 min 6 s (uv downloads 13 m
 
 ## Türkçe
 
-**Linux + AMD ROCm (deneysel, tek kartta ölçüldü):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). Aşağıdaki Windows akışı değişmedi ve hâlâ kanıtlanmış tek yol.
+**Linux + AMD ROCm (deneysel; bir katkıcı tek kartta koşu bildirdi, bakımcılar tekrar etmedi, betiğin kendisi uçtan uca koşulmadı, adımları elle koşuldu):** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; [`docs/AMD_ROCM.md`](docs/AMD_ROCM.md). Aşağıdaki Windows akışı değişmedi ve hâlâ kanıtlanmış tek yol.
 
 **İki yol.** (A) kolay yol: `kur.cmd`'ye çift tıklayın. (B) elle (aşağıda), ileri düzey ya da betik durunca her adımı görmek isterseniz.
 

@@ -29,7 +29,7 @@ Tek komut (depo kökünden):
 bash scripts/kur_linux_rocm.sh --ace-kok /workspace/rk/ace
 ```
 
-Betik sırayla: ACE-Step'i `ca1e85f` commit'inde klonlar, venv kurar, **ROCm PyTorch** tekerleğini kurar (`torch 2.10.0+rocm7.0`; ACE-Step'in Linux için pinlediği sürümün aynısı), `requirements-rocm-linux.txt` bağımlılıklarını kurar, çakışan iki paketi sabitler, modelleri indirip **sha256 ile doğrular** ve `ayarlar.json`'u yazar. 24 GB ve üzeri kartta `gpu_profil: "buyuk"` değerini kendisi yazar. Kesilirse yeniden çalıştırın: kaldığı yerden sürer. `--kuru` hiçbir şey yazmaz, ağ kullanmaz.
+Betik sırayla: ACE-Step'i `ca1e85f` commit'inde klonlar, venv kurar, **ROCm PyTorch** tekerleğini kurar (`torch 2.10.0+rocm7.0`; ACE-Step'in Linux için pinlediği sürümün aynısı), `requirements-rocm-linux.txt` bağımlılıklarını kurar, çakışan iki paketi sabitler, modelleri indirip **sha256 ile doğrular** ve `ayarlar.json`'u yazar. 24 GB ve üzeri kartta `gpu_profil: "buyuk"` değerini kendisi yazar. Kesilirse yeniden çalıştırın: kaldığı yerden sürer. `kur_linux_rocm.sh --kuru` kurulum adımlarını atlar, ama ACE-Step klasörü zaten varsa içinde `git fetch` ve `git checkout` yine çalışır ve klasör oluşturulabilir; `modelleri_indir.py --kuru` ise hiçbir şey yazmaz, ağ kullanmaz [ölçtüm: bakımcı, 2026-12-02]. Bağımlılık notu: `torch==2.10.0` sürüme sabit, `diffusers` ve `huggingface_hub` sürüm aralıklı, hash yok; aynı komut ileride farklı paket kurabilir (model indiricisinin sha256 kapısıyla karıştırmayın).
 
 `huggingface.co` erişilemiyorsa (bazı bulut notebook'larında kapalı):
 
@@ -107,3 +107,5 @@ Quality settings do not change on this path: turbo 8 steps, int8 only in the dec
 **Limits:** the language model stays off (the DiT-only quality line is the same on every card); exit 7 is normal here, "proven" still needs the 1050 Ti; nothing longer than 300 s was measured on this card.
 
 **Not tested:** `kur_linux_rocm.sh` was not run end to end in one go — I ran its steps by hand in the same order, and the script passed `--kuru` and a syntax check [read]. The download was not exercised against `huggingface.co` (blocked on this machine); the `hf-mirror` path verified 22/22 files by sha256 [measured].
+
+Maintainers' note: `kur_linux_rocm.sh --kuru` skips the install steps, but when the ACE-Step folder already exists `git fetch` and `git checkout` still run there and a folder can be created; `modelleri_indir.py --kuru` writes nothing and uses no network [measured: maintainers, 2026-12-02]. `torch==2.10.0` is pinned, `diffusers` and `huggingface_hub` are version ranges, nothing is hash-pinned: the same command can install different packages later (not the same as the sha256 gate of the model downloader).

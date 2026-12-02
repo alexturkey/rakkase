@@ -7,9 +7,11 @@
 ### What you fetch during install (by hand, not by our scripts)
 | Host | What | Which step, when |
 |---|---|---|
-| `github.com` | ACE-Step-1.5 source (pinned commit) | install, by you (`KURULUM.md`) |
+| `github.com` | ACE-Step-1.5 source (pinned commit `ca1e85f`; also cloned by `scripts/kur_linux_rocm.sh`) | install, by you (`KURULUM.md`) |
 | `huggingface.co` | model weights (`ACE-Step/Ace-Step1.5`) | install, by you; generation runs set `HF_HUB_OFFLINE=1` |
 | `hf-mirror.com` | optional mirror for the same model files, only if you pass `--ayna hf-mirror` because `huggingface.co` is blocked; every file is still checked against the sha256 table, a mismatch is never placed | install, by you |
+| `download.pytorch.org` | ROCm PyTorch wheel (`torch==2.10.0`), only when you run `scripts/kur_linux_rocm.sh` (Linux + AMD ROCm, optional, experimental); the request is a package address, no file names, paths or account data leave your computer | install, by you, that script only |
+| `pypi.org`, `files.pythonhosted.org` | Python packages for the same script (`diffusers`, `huggingface_hub` in version ranges, the ACE-Step Linux requirements); no hashes pin them, so the same command can install a different release later | install, by you, that script only |
 
 The model fingerprints (sha256) we measured are in `docs/KURULUM_DEFTERI.md` (section 3) so you can verify your download. Like any download, the host sees your IP address and the ordinary request headers. We send nothing else: no account, no usernames, no system information, no usage data.
 
@@ -36,9 +38,11 @@ Every network call in the code: `Select-String -Path rakkase.py,motor/*.py,aracl
 ### Kurulumda sizin indirdikleriniz (elle, betiklerimiz değil)
 | Adres | Ne | Hangi adım, ne zaman |
 |---|---|---|
-| `github.com` | ACE-Step-1.5 kaynağı (sabit commit) | kurulum, sizin elinizle (`KURULUM.md`) |
+| `github.com` | ACE-Step-1.5 kaynağı (sabit commit `ca1e85f`; `scripts/kur_linux_rocm.sh` de bunu klonlar) | kurulum, sizin elinizle (`KURULUM.md`) |
 | `huggingface.co` | model ağırlıkları (`ACE-Step/Ace-Step1.5`) | kurulum, sizin elinizle; üretim `HF_HUB_OFFLINE=1` ile koşar |
 | `hf-mirror.com` | aynı model dosyaları için isteğe bağlı yansı; yalnız `huggingface.co` kapalıysa ve `--ayna hf-mirror` verirseniz. Her dosya yine sha256 tablosuyla doğrulanır, tutmayan dosya yerine konmaz | kurulum, sizin elinizle |
+| `download.pytorch.org` | ROCm PyTorch tekerleği (`torch==2.10.0`), yalnız `scripts/kur_linux_rocm.sh` çalıştırırsanız (Linux + AMD ROCm, isteğe bağlı, deneysel); istek bir paket adresidir, dosya adı, yol ya da hesap verisi bilgisayarınızdan çıkmaz | kurulum, sizin elinizle, yalnız o betik |
+| `pypi.org`, `files.pythonhosted.org` | aynı betiğin Python paketleri (`diffusers`, `huggingface_hub` sürüm aralıklarıyla, ACE-Step Linux gereksinimleri); hash sabitlemesi yok, aynı komut ileride başka sürüm kurabilir | kurulum, sizin elinizle, yalnız o betik |
 
 Ölçtüğümüz model parmak izleri (sha256) `docs/KURULUM_DEFTERI.md` bölüm 3'te, indirmenizi doğrulayabilirsiniz. Her indirmede olduğu gibi karşı taraf IP adresinizi ve olağan istek başlıklarını görür. Başka hiçbir şey göndermeyiz: hesap, kullanıcı adı, sistem bilgisi, kullanım verisi yok.
 

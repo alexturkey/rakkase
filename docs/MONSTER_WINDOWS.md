@@ -56,6 +56,8 @@ Aynı plan, iki tohum; sözler 104 sn'lik Türkçe çocuk şarkısı (`soz_zaman
 | Çıktı | 104,000 sn, 48 kHz wav | 104,000 sn, 48 kHz wav |
 | Sağlık (mp3 üzerinden) | ortalama −17,5 dB, tepe −1,3 dB | ortalama −18,0 dB, tepe −1,4 dB |
 
+Not (bakımcı): "9 adım" katkıcının sözlü üretim sayımıdır; `rakkase.py test` sözsüz planda 8 adım verir, kalite sabiti 8'dir. Fark muhtemelen söz zamanı için ek bir DiT geçişidir [tahmin, ölçülmedi].
+
 **4 GB kart yetmiyor ama çalışıyor:** VRAM tepesi 4 823 MB, kartın 4 096 MB'ının üstünde. Katman katman taşıma (`tasimalar` alanında 7 giriş) devreye girdi ve 104 sn'lik parça eksiksiz bitti. 120 sn'lik parça bu kartta sınırda; daha uzunu paylaşımlı belleğe taşar. **[measured]**
 
 ### 4. `rakkase.py test` (15 sn referans, tohum 42, iki koşu)
@@ -107,6 +109,8 @@ End-to-end result of the `kur.cmd` path on **Windows 11 + RTX 2050 4 GB**. Only 
 | RSS peak | 8 288 MB | 8 387 MB |
 | Process total | 82.5 s | 68.9 s |
 | Output / health | 104.000 s, mean −17.5 dB, peak −1.3 dB | 104.000 s, mean −18.0 dB, peak −1.4 dB |
+
+Note (maintainers): "9 steps" is the contributor's count for a vocal generation; `rakkase.py test` on an instrumental plan gives 8 steps, and the quality constant is 8. The difference is probably an extra DiT pass for word timing [guess, not measured].
 
 The card does not fit the model: VRAM peak 4 823 MB on a 4 096 MB card, the layer-by-layer transfer path engaged (7 entries in `tasimalar`) and the 104 s piece still finished. Longer pieces are untested above 120 s.
 

@@ -170,7 +170,7 @@ Makine: NVIDIA GeForce RTX 3050 Ti Laptop GPU 4 GB (Ampere, compute capability 8
 
 Kıyas (1050 Ti, bölüm 2 ↔ bu kart): 15 sn parça üretimi 17,4-19,6 sn → 7,0-7,3 sn; 8 adımlık DiT 15 sn'de 4,9-6,3 sn → 1,63-1,66 sn. 120 sn'lik sözlü parça 4 GB kartta VRAM sınırında bitiyor (4016 MB); daha uzun parçalar paylaşımlı belleğe taşabilir.
 
-## 9. Linux + AMD ROCm, Radeon PRO W7900D 48 GB (2026-11-30, olctum)
+## 9. Linux + AMD ROCm, Radeon PRO W7900D 48 GB (2026-11-30, katkı raporu, [kullanıcı bildirdi, PR #3, katkıcı @mstf-svndk]; bakımcılar tekrar etmedi)
 
 Makine: Linux, ROCm 7.2 surucu, `torch 2.10.0+rocm7.0`, gfx1100, 128 cekirdek, 503 GB RAM. Ayar: `gpu_profil: "buyuk"`,
 kalite degismezleri ayni (turbo 8 adim, decoder int8, fp32 hesap, LM kapali). Ayrinti: `docs/AMD_ROCM.md`.
@@ -192,7 +192,7 @@ kalite degismezleri ayni (turbo 8 adim, decoder int8, fp32 hesap, LM kapali). Ay
 Denenmeyen: 300 sn ustu parca, LM acik yol, NVIDIA kartta regresyon (varsayilan `gpu_profil: null` eski yolu kullanir; 1050 Ti'de kosulmadi).
 
 
-## 10. Windows 11 + RTX 2050 4 GB (2026-11-30, olctum)
+## 10. Windows 11 + RTX 2050 4 GB (2026-11-30, katkı raporu, [kullanıcı bildirdi, PR #3, katkıcı @mstf-svndk]; bakımcılar tekrar etmedi)
 
 Makine: Windows 11 (derleme 26300), i7-12700H, 31,7 GB RAM, RTX 2050 4 096 MiB (surucu 566.03, compute 8.6),
 `kur.cmd` yolu (varsayilan 4 GB ayari, `gpu_profil` yok, `kilit: false`). Ayrinti: `docs/MONSTER_WINDOWS.md`.
@@ -209,5 +209,7 @@ Makine: Windows 11 (derleme 26300), i7-12700H, 31,7 GB RAM, RTX 2050 4 096 MiB (
 | `rakkase.py test` (15 sn ref, tohum 42, iki kosu) | cikis **0**; uretim 10,8 sn, DiT adimi 277,4 ms, VRAM 2 351 MB | referans kiyasi uyarisi `RK-W-REFERANS-DISI`: 2050 referans karti degil |
 | Ayni kartta iki kosu | SNR **97,2 dB**, korelasyon 1,000000 | esik 40 dB / 0,999 |
 | ffmpeg | PATH'te yok: `RK-W-FFMPEG`, mp3/panel atlandi, wav `uretimler/` altinda | `python rakkase.py mp3 <klasor>` ile tamamlanir |
+
+Not (bakımcı): tablodaki "9 adım" katkıcının sözlü üretim sayımıdır; `rakkase.py test` sözsüz planda 8 adım verir ve kalite sabiti 8'dir (bizim GTX 1050 Ti kıyası 2026-12-02: ikisinde de `dit_adim` 8). Fark muhtemelen söz zamanı için ek bir DiT geçişidir [tahmin, ölçülmedi].
 
 Denenmeyen: 120 sn ustu parca, 300 sn ustu parca, LM acik yol, `gpu_profil: "buyuk"`, GTX 1050 Ti (bu makinede yok).

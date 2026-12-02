@@ -17,7 +17,7 @@ Rakkase is a thin, careful wrapper around [ACE-Step 1.5](https://github.com/ace-
 **Installing with an AI coding agent (Claude Code, Codex, Gemini CLI, Copilot, Cursor...)? Start from [`AGENTS.md`](AGENTS.md)** (quick card: [`AGENTS_HIZLI.md`](AGENTS_HIZLI.md)). You install git, uv and Python once; the agent runs the rest after you say yes.
 
 **Before you start:**
-- Windows 10/11 and an **NVIDIA GPU with 4 GB or more** (tested only on a GTX 1050 Ti; no NVIDIA card, macOS or Linux: this does not run yet).
+- Windows 10/11 and an **NVIDIA GPU with 4 GB or more** (tested only on a GTX 1050 Ti; without an NVIDIA card, or on macOS, this does not run yet). Linux + AMD ROCm: experimental. A contributor reported a run on one 48 GB card (`docs/AMD_ROCM.md`); the maintainers have not run it, and the installer script has not been run end to end by anyone yet. Our own reference card stays the GTX 1050 Ti.
 - About **25 GiB free disk** (models 6.4 GB; the whole install is about 23 GB).
 - You install **git, uv and Python 3** yourself (`winget install --id Git.Git -e`, `winget install --id=astral-sh.uv -e`, `winget install --id Python.Python.3.12 -e`), then open a new terminal; the Microsoft Store "python" alias is not Python.
 

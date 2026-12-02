@@ -17,7 +17,7 @@ Rakkase, [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5)'in turbo model
 **Yapay zeka kodlama ajanıyla (Claude Code, Codex, Gemini CLI, Copilot, Cursor...) kuruyorsanız [`AGENTS.md`](AGENTS.md)'den başlayın** (hızlı kart: [`AGENTS_HIZLI.md`](AGENTS_HIZLI.md)). git, uv ve Python'u bir kez siz kurarsınız; "evet" dedikten sonra gerisini ajan yürütür.
 
 **Başlamadan önce:**
-- Windows 10/11 ve **4 GB ya da üstü NVIDIA kart** (yalnız GTX 1050 Ti'de denendi; NVIDIA kart yoksa, macOS ya da Linux'ta henüz çalışmaz).
+- Windows 10/11 ve **4 GB ya da üstü NVIDIA kart** (yalnız GTX 1050 Ti'de denendi; NVIDIA kart yoksa ya da macOS'ta henüz çalışmaz). Linux + AMD ROCm: deneysel. Bir katkıcı tek bir 48 GB kartta koşu bildirdi (`docs/AMD_ROCM.md`); bakımcılar çalıştırmadı, kurulum betiği de uçtan uca henüz kimse tarafından koşulmadı. Kendi referans kartımız GTX 1050 Ti olarak kalıyor.
 - Yaklaşık **25 GiB boş disk** (modeller 6,4 GB; kurulumun tamamı yaklaşık 23 GB).
 - **git, uv ve Python 3**'ü siz kurarsınız (`winget install --id Git.Git -e`, `winget install --id=astral-sh.uv -e`, `winget install --id Python.Python.3.12 -e`), sonra yeni terminal açın; Microsoft Store "python" takma adı Python değildir.
 
