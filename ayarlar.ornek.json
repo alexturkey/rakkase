@@ -6,5 +6,6 @@
   "on_plan_ses_siniri_sn": 300,
   "vae_fp32": null,
   "int8_onbellek": null,
-  "venv": null
+  "venv": null,
+  "gpu_profil": null
 }

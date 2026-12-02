@@ -169,3 +169,45 @@ Makine: NVIDIA GeForce RTX 3050 Ti Laptop GPU 4 GB (Ampere, compute capability 8
 | Yükleme / üretim | 20,5 sn / 7,0-7,3 sn; VRAM tepe 2351 MB; RAM tepe 8,1-8,2 GB |
 
 Kıyas (1050 Ti, bölüm 2 ↔ bu kart): 15 sn parça üretimi 17,4-19,6 sn → 7,0-7,3 sn; 8 adımlık DiT 15 sn'de 4,9-6,3 sn → 1,63-1,66 sn. 120 sn'lik sözlü parça 4 GB kartta VRAM sınırında bitiyor (4016 MB); daha uzun parçalar paylaşımlı belleğe taşabilir.
+
+## 9. Linux + AMD ROCm, Radeon PRO W7900D 48 GB (2026-11-30, olctum)
+
+Makine: Linux, ROCm 7.2 surucu, `torch 2.10.0+rocm7.0`, gfx1100, 128 cekirdek, 503 GB RAM. Ayar: `gpu_profil: "buyuk"`,
+kalite degismezleri ayni (turbo 8 adim, decoder int8, fp32 hesap, LM kapali). Ayrinti: `docs/AMD_ROCM.md`.
+
+| Olcu | Deger | Not |
+|---|---|---|
+| Model indirme (hf-mirror, 22 dosya, 5,94 GiB) | sha256 22/22 dogrulandi | 42-63 MB/s; `huggingface.co` bu makinede kapali |
+| Yukleme (surec basi, sicak disk) | 38,1 sn | DiT akisli+int8 31,0 sn; VAE 1,0 sn; text encoder 1,6 sn |
+| Uretim, 80 sn sozlu (tr) | **8,5 sn** | 0,11 x ses suresi; DiT adimi 437,7 ms |
+| VAE cozme, 80 sn | 2,24 sn | `MIOPEN_FIND_MODE=FAST` ile; FAST olmadan 6 dk sonunda bitmemisti |
+| Soz zamani (kelime) | 1,64 sn | `success: true` |
+| VRAM tepe / ayrilan | 13 068 / 16 622 MB | 48 GB kartin %27'si |
+| RAM (RSS) tepe | 5 282 MB | |
+| Surec toplami | 48,2 sn | yukleme + uretim + mp3 + panel + arsiv |
+| Saglik (80 sn wav) | SAGLAM: 80,00 sn, RMS -18,1 dB, tepe 0,891, sessiz %0, LUFS -15,7 | |
+| Ayni plan + tohum, iki kosu | SNR 98,3 dB, korelasyon 1,000000, LUFS esit | esik (40 dB / 0,999) rahat gecti |
+| `rakkase.py test --tek-kosu` | cikis 7 (`RK-W-REFERANS-DISI`), 15 sn uretim 4,0 sn, DiT adimi 119,7 ms, VRAM 11 694 MB | referans kiyasi SNR -1,1 dB / korelasyon 0,089: kart farkli, beklenen durum |
+
+Denenmeyen: 300 sn ustu parca, LM acik yol, NVIDIA kartta regresyon (varsayilan `gpu_profil: null` eski yolu kullanir; 1050 Ti'de kosulmadi).
+
+
+## 10. Windows 11 + RTX 2050 4 GB (2026-11-30, olctum)
+
+Makine: Windows 11 (derleme 26300), i7-12700H, 31,7 GB RAM, RTX 2050 4 096 MiB (surucu 566.03, compute 8.6),
+`kur.cmd` yolu (varsayilan 4 GB ayari, `gpu_profil` yok, `kilit: false`). Ayrinti: `docs/MONSTER_WINDOWS.md`.
+
+| Olcu | Deger | Not |
+|---|---|---|
+| Kurulum (klon -> HAZIR) | 56 dk 32 sn | HF indirmesi ~1,5 MB/s; model 22 dosya, 5,94 GiB, sha256 22/22 |
+| Uretim, 104 sn sozlu (tr), tohum 2026 | **28,0 sn** | DiT 9 adim, 1 430,1 ms/adim; VAE 6,72 sn; tasima 2,27 sn |
+| Uretim, ayni plan, tohum 2027 | 26,6 sn | DiT 9 adim, 1 403,9 ms/adim; VAE 6,53 sn |
+| VRAM tepe / ayrilan | **4 823 / 5 104 MB** | kart 4 096 MB: katman tasima devrede, parca yine tamam |
+| RAM (RSS) tepe | 8,3 GB | |
+| Surec toplami | 82,5 / 68,9 sn | iki tohum |
+| Saglik (104 sn wav) | 104,00 sn, ortalama -17,5 / -18,0 dB, tepe -1,3 / -1,4 dB | mp3 uzerinden `volumedetect` |
+| `rakkase.py test` (15 sn ref, tohum 42, iki kosu) | cikis **0**; uretim 10,8 sn, DiT adimi 277,4 ms, VRAM 2 351 MB | referans kiyasi uyarisi `RK-W-REFERANS-DISI`: 2050 referans karti degil |
+| Ayni kartta iki kosu | SNR **97,2 dB**, korelasyon 1,000000 | esik 40 dB / 0,999 |
+| ffmpeg | PATH'te yok: `RK-W-FFMPEG`, mp3/panel atlandi, wav `uretimler/` altinda | `python rakkase.py mp3 <klasor>` ile tamamlanir |
+
+Denenmeyen: 120 sn ustu parca, 300 sn ustu parca, LM acik yol, `gpu_profil: "buyuk"`, GTX 1050 Ti (bu makinede yok).

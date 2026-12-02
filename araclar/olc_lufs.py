@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
-GIZLI = 0x08000000  # CREATE_NO_WINDOW
+GIZLI = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW (yalniz Windows)
 
 
 def olc(yol):

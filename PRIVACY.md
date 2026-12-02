@@ -9,6 +9,7 @@
 |---|---|---|
 | `github.com` | ACE-Step-1.5 source (pinned commit) | install, by you (`KURULUM.md`) |
 | `huggingface.co` | model weights (`ACE-Step/Ace-Step1.5`) | install, by you; generation runs set `HF_HUB_OFFLINE=1` |
+| `hf-mirror.com` | optional mirror for the same model files, only if you pass `--ayna hf-mirror` because `huggingface.co` is blocked; every file is still checked against the sha256 table, a mismatch is never placed | install, by you |
 
 The model fingerprints (sha256) we measured are in `docs/KURULUM_DEFTERI.md` (section 3) so you can verify your download. Like any download, the host sees your IP address and the ordinary request headers. We send nothing else: no account, no usernames, no system information, no usage data.
 
@@ -37,6 +38,7 @@ Every network call in the code: `Select-String -Path rakkase.py,motor/*.py,aracl
 |---|---|---|
 | `github.com` | ACE-Step-1.5 kaynağı (sabit commit) | kurulum, sizin elinizle (`KURULUM.md`) |
 | `huggingface.co` | model ağırlıkları (`ACE-Step/Ace-Step1.5`) | kurulum, sizin elinizle; üretim `HF_HUB_OFFLINE=1` ile koşar |
+| `hf-mirror.com` | aynı model dosyaları için isteğe bağlı yansı; yalnız `huggingface.co` kapalıysa ve `--ayna hf-mirror` verirseniz. Her dosya yine sha256 tablosuyla doğrulanır, tutmayan dosya yerine konmaz | kurulum, sizin elinizle |
 
 Ölçtüğümüz model parmak izleri (sha256) `docs/KURULUM_DEFTERI.md` bölüm 3'te, indirmenizi doğrulayabilirsiniz. Her indirmede olduğu gibi karşı taraf IP adresinizi ve olağan istek başlıklarını görür. Başka hiçbir şey göndermeyiz: hesap, kullanıcı adı, sistem bilgisi, kullanım verisi yok.
 
