@@ -1,6 +1,6 @@
 # Windows 11 + RTX 2050 4 GB (Monster laptop)
 
-Turkish first, English below. Evidence labels as elsewhere in `docs/`: **[measured]** ran it, **[read]** read it, **[computed]** derived, **[guess]** not checked.
+Turkish first, English below. Evidence labels as elsewhere in `docs/`: **[user-reported]** ran it, **[read]** read it, **[computed]** derived, **[guess]** not checked.
 
 ---
 
@@ -18,7 +18,7 @@ Bu belge `kur.cmd` yolunun **Windows 11 + RTX 2050 4 GB** üzerinde uçtan uca �
 | Disk | C: 166,4 GiB boş; kurulum sonrası ~13 GiB tükendi |
 | Araçlar | git 2.53.0, Python 3.12.5, **uv 0.13.10** |
 
-`uv` makinede yoktu; `python -m pip install --user uv` ile kuruldu (`%APPDATA%\Python\Python312\Scripts\uv.exe`) ve `RK_UV` değişkeniyle `kur.cmd`'ye verildi. **[measured]**
+`uv` makinede yoktu; `python -m pip install --user uv` ile kuruldu (`%APPDATA%\Python\Python312\Scripts\uv.exe`) ve `RK_UV` değişkeniyle `kur.cmd`'ye verildi. **[user-reported]**
 
 ### 2. Kurulum
 
@@ -36,7 +36,7 @@ set RK_UV=%APPDATA%\Python\Python312\Scripts\uv.exe
 | Çıktı | `HAZIR / READY`, plan denetimi 0 hata 0 uyarı |
 | Kurulum çıkış kodu | **0** |
 
-Model indirmesi beklenen ~14 dakika yerine ~40 dakika sürdü: bu hatta HuggingFace indirme hızı ~1,5 MB/s. Kurulum betiği kesilip yeniden çalıştırılabilir olduğu için bu bir sorun değil. **[measured]**
+Model indirmesi beklenen ~14 dakika yerine ~40 dakika sürdü: bu hatta HuggingFace indirme hızı ~1,5 MB/s. Kurulum betiği kesilip yeniden çalıştırılabilir olduğu için bu bir sorun değil. **[user-reported]**
 
 ### 3. Üretim
 
@@ -58,7 +58,7 @@ Aynı plan, iki tohum; sözler 104 sn'lik Türkçe çocuk şarkısı (`soz_zaman
 
 Not (bakımcı): "9 adım" katkıcının sözlü üretim sayımıdır; `rakkase.py test` sözsüz planda 8 adım verir, kalite sabiti 8'dir. Fark muhtemelen söz zamanı için ek bir DiT geçişidir [tahmin, ölçülmedi].
 
-**4 GB kart yetmiyor ama çalışıyor:** VRAM tepesi 4 823 MB, kartın 4 096 MB'ının üstünde. Katman katman taşıma (`tasimalar` alanında 7 giriş) devreye girdi ve 104 sn'lik parça eksiksiz bitti. 120 sn'lik parça bu kartta sınırda; daha uzunu paylaşımlı belleğe taşar. **[measured]**
+**4 GB kart yetmiyor ama çalışıyor:** VRAM tepesi 4 823 MB, kartın 4 096 MB'ının üstünde. Katman katman taşıma (`tasimalar` alanında 7 giriş) devreye girdi ve 104 sn'lik parça eksiksiz bitti. 120 sn'lik parça bu kartta sınırda; daha uzunu paylaşımlı belleğe taşar. **[user-reported]**
 
 ### 4. `rakkase.py test` (15 sn referans, tohum 42, iki koşu)
 
@@ -71,15 +71,15 @@ Not (bakımcı): "9 adım" katkıcının sözlü üretim sayımıdır; `rakkase.
 | Kart-bağımsız sağlık | SAGLAM: 15,00 sn, RMS −22,8 dB, tepe 0,891, sessiz pencere %0 |
 | Referans kıyası | **uyarı** `RK-W-REFERANS-DISI`: RTX 2050 referans kartı değil, bayt uyumu kanıtlanmadı |
 
-Not: AMD belgesindeki `--tek-kosu` çağrısı çıkış 7 veriyordu; burada **iki koşu** yapıldığı için tutarlılık kapısı geçti ve çıkış **0** oldu. Uyarı yine basılıyor, yani "kurulum bozuk" değil, "bu kart referans kartı değil" demek. **[measured]**
+Not: AMD belgesindeki `--tek-kosu` çağrısı çıkış 7 veriyordu; burada **iki koşu** yapıldığı için tutarlılık kapısı geçti ve çıkış **0** oldu. Uyarı yine basılıyor, yani "kurulum bozuk" değil, "bu kart referans kartı değil" demek. **[user-reported]**
 
 ### 5. Windows'ta çıkan tuzaklar
 
-1. **`uv` yok.** `kur.cmd` çıkış 2 verir. Çözüm: `python -m pip install --user uv` + `RK_UV` ile tam yol (kullanıcı PATH'ine dokunmadan). **[measured]**
-2. **HuggingFace indirmesi yavaş (~1,5 MB/s)** → kurulum 56 dk. Betik yeniden çalıştırılabilir; kesilirse kaldığı yerden sürüyor. **[measured]**
-3. **`ffmpeg` PATH'te yoksa** mp3 ve panel adımları atlanıyor (`RK-W-FFMPEG`), wav'lar `uretimler/` altında kalıyor. `ffmpeg` kurulduktan sonra `python rakkase.py mp3 <klasor>` ile tamamlanıyor. **[measured]**
-4. **4 GB VRAM sınırı.** 104 sn parçada tepe 4 823 MB; taşıma mekanizması olmasa koşu düşerdi. Bu kartta 120 sn üstü ölçülmedi. **[measured]**
-5. **Kurulum çıktısı UTF-8.** `kur.log` dosyasını okuyacak araçlar UTF-8 açmalı; aksi halde Türkçe satırlar bozuk görünür. **[measured]**
+1. **`uv` yok.** `kur.cmd` çıkış 2 verir. Çözüm: `python -m pip install --user uv` + `RK_UV` ile tam yol (kullanıcı PATH'ine dokunmadan). **[user-reported]**
+2. **HuggingFace indirmesi yavaş (~1,5 MB/s)** → kurulum 56 dk. Betik yeniden çalıştırılabilir; kesilirse kaldığı yerden sürüyor. **[user-reported]**
+3. **`ffmpeg` PATH'te yoksa** mp3 ve panel adımları atlanıyor (`RK-W-FFMPEG`), wav'lar `uretimler/` altında kalıyor. `ffmpeg` kurulduktan sonra `python rakkase.py mp3 <klasor>` ile tamamlanıyor. **[user-reported]**
+4. **4 GB VRAM sınırı.** 104 sn parçada tepe 4 823 MB; taşıma mekanizması olmasa koşu düşerdi. Bu kartta 120 sn üstü ölçülmedi. **[user-reported]**
+5. **Kurulum çıktısı UTF-8.** `kur.log` dosyasını okuyacak araçlar UTF-8 açmalı; aksi halde Türkçe satırlar bozuk görünür. **[user-reported]**
 
 ### 6. Sınırlar
 

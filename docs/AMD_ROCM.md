@@ -1,6 +1,6 @@
 # AMD ROCm (Linux) / AMD ROCm on Linux
 
-Turkish first, English below. Evidence labels as in the rest of `docs/`: **[measured]** ran it, **[read]** read it, **[computed]** derived, **[guess]** not checked.
+Turkish first, English below. Evidence labels as in the rest of `docs/`: **[user-reported]** ran it, **[read]** read it, **[computed]** derived, **[guess]** not checked.
 
 ---
 
@@ -15,11 +15,11 @@ Bu yolda **kalite ayarları değişmez**: turbo 8 adım, yalnız decoder'da int8
 | Ne | Ölçülen değer |
 |---|---|
 | İşletim sistemi | Linux x86_64 |
-| Sürücü | ROCm 7.2 (torch tekerleği ROCm 7.0 için derlenmiş, 7.2 sürücüde çalıştı) **[measured]** |
+| Sürücü | ROCm 7.2 (torch tekerleği ROCm 7.0 için derlenmiş, 7.2 sürücüde çalıştı) **[user-reported]** |
 | Python | 3.12 (3.11 de ACE-Step sınırı içinde) |
-| Kart | Radeon PRO W7900D 48 GB, `gfx1100`; `HSA_OVERRIDE_GFX_VERSION` **gerekmedi** **[measured]** |
-| Disk | model 5,94 GiB + venv (torch tekerleği 4,83 GB indirme) + ACE-Step kaynağı; 25 GiB üstü rahat **[measured]** |
-| RAM | 6 GB civarı yetti (RSS tepesi 5,3 GB) **[measured]** |
+| Kart | Radeon PRO W7900D 48 GB, `gfx1100`; `HSA_OVERRIDE_GFX_VERSION` **gerekmedi** **[user-reported]** |
+| Disk | model 5,94 GiB + venv (torch tekerleği 4,83 GB indirme) + ACE-Step kaynağı; 25 GiB üstü rahat **[user-reported]** |
+| RAM | 6 GB civarı yetti (RSS tepesi 5,3 GB) **[user-reported]** |
 
 ### 2. Kurulum
 
@@ -41,11 +41,11 @@ Yansı **isteğe bağlıdır ve güvenliği bozmaz**: `scripts/modelleri_indir.p
 
 ### 3. Ölçülen tuzaklar (hepsi bu makinede çıktı)
 
-1. **`/tmp` küçük tmpfs ise pip patlar.** 4,8 GB'lık torch tekerleği açılırken `No space left on device` verdi (`/tmp` 4 GB tmpfs). Çözüm: `TMPDIR` büyük diske (betik kendisi ayarlar). **[measured]**
-2. **MIOpen çekirdek araması.** `MIOPEN_FIND_MODE=FAST` olmadan ilk VAE çözümü 6 dakika sonunda hâlâ sürüyordu (GPU %100, ilerleme yok); `FAST` + kalıcı MIOpen önbelleği ile aynı çözüm **2,24 sn**. Üretimde bu iki değişkeni verin. **[measured]**
-3. **diffusers / huggingface_hub çatışması.** `diffusers 0.43` `huggingface_hub>=1.0` ister, ACE-Step'in `transformers<4.58` sınırı ise `<1.0` ister; pip çözücüsü sürümler arasında geri dönüp duruyor (ölçümde üç kez indirme tekrarlandı). Ölçülen çalışan çift: **diffusers 0.39 + huggingface_hub 0.36.2**. Betik bunu sabitler. **[measured]**
-4. **Eski motor yolu torch 2.10'da hata verir.** 4 GB ayarının katman katman taşıması (`t_.data = <başka cihaz>`) torch 2.10'da `Attempted to set the storage of a tensor on device "cuda:0" to a storage on different device "cpu"` hatası üretir. Bu yüzden `gpu_profil: "buyuk"` eklendi; varsayılan (`null`) yol **değişmedi**, 1050 Ti davranışı aynı kalır. **[measured]**
-5. **Windows'a özgü bayraklar.** `araclar/kiyas_muzik.py` ve `araclar/olc_lufs.py` `creationflags` değerine koşulsuz Windows sabiti veriyordu; Linux'ta `ValueError: creationflags is only supported on Windows platforms`. Düzeltildi (`os.name == "nt"` koşulu; Windows davranışı aynı). **[measured]**
+1. **`/tmp` küçük tmpfs ise pip patlar.** 4,8 GB'lık torch tekerleği açılırken `No space left on device` verdi (`/tmp` 4 GB tmpfs). Çözüm: `TMPDIR` büyük diske (betik kendisi ayarlar). **[user-reported]**
+2. **MIOpen çekirdek araması.** `MIOPEN_FIND_MODE=FAST` olmadan ilk VAE çözümü 6 dakika sonunda hâlâ sürüyordu (GPU %100, ilerleme yok); `FAST` + kalıcı MIOpen önbelleği ile aynı çözüm **2,24 sn**. Üretimde bu iki değişkeni verin. **[user-reported]**
+3. **diffusers / huggingface_hub çatışması.** `diffusers 0.43` `huggingface_hub>=1.0` ister, ACE-Step'in `transformers<4.58` sınırı ise `<1.0` ister; pip çözücüsü sürümler arasında geri dönüp duruyor (ölçümde üç kez indirme tekrarlandı). Ölçülen çalışan çift: **diffusers 0.39 + huggingface_hub 0.36.2**. Betik bunu sabitler. **[user-reported]**
+4. **Eski motor yolu torch 2.10'da hata verir.** 4 GB ayarının katman katman taşıması (`t_.data = <başka cihaz>`) torch 2.10'da `Attempted to set the storage of a tensor on device "cuda:0" to a storage on different device "cpu"` hatası üretir. Bu yüzden `gpu_profil: "buyuk"` eklendi; varsayılan (`null`) yol **değişmedi**, 1050 Ti davranışı aynı kalır. **[user-reported]**
+5. **Windows'a özgü bayraklar.** `araclar/kiyas_muzik.py` ve `araclar/olc_lufs.py` `creationflags` değerine koşulsuz Windows sabiti veriyordu; Linux'ta `ValueError: creationflags is only supported on Windows platforms`. Düzeltildi (`os.name == "nt"` koşulu; Windows davranışı aynı). **[user-reported]**
 
 ### 4. Üretim ve ölçüm
 
@@ -83,7 +83,7 @@ python rakkase.py uret    --plan <plan>.json
 ### 6. Denenmeyen
 
 - `kur_linux_rocm.sh` uçtan uca tek koşuda koşulmadı: adımları aynı sırayla elle koştum, betiğin kendisi `--kuru` ve sözdizimi denetiminden geçti. **[read]**
-- Model indirmesi `huggingface.co` üzerinden denenmedi (bu makinede kapalı); `hf-mirror` yolu 22/22 dosyada sha256 doğrulamasıyla geçti. **[measured]**
+- Model indirmesi `huggingface.co` üzerinden denenmedi (bu makinede kapalı); `hf-mirror` yolu 22/22 dosyada sha256 doğrulamasıyla geçti. **[user-reported]**
 - NVIDIA kartta bu değişikliklerin hiçbiri çalışmaz: `gpu_profil` varsayılanı eski yol.
 
 ---
@@ -94,7 +94,7 @@ Rakkase's 4 GB NVIDIA tuning was written for Windows (`KURULUM.md`). This page i
 
 Quality settings do not change on this path: turbo 8 steps, int8 only in the decoder (torchao Int8WeightOnly), fp32 compute, LM off. What changes is the **transfer layout** on cards with 24 GB or more: the model is not pulled to the GPU layer by layer and pushed back, it stays on the card (`gpu_profil: "buyuk"`). Same recipe, shorter path.
 
-**Requirements** [measured]: Linux x86_64, ROCm 7.2 driver (the wheel is built for ROCm 7.0), Python 3.12, a `gfx1100` card (no `HSA_OVERRIDE_GFX_VERSION` needed), about 25 GiB disk, ~6 GB RAM (RSS peak 5.3 GB).
+**Requirements** [user-reported]: Linux x86_64, ROCm 7.2 driver (the wheel is built for ROCm 7.0), Python 3.12, a `gfx1100` card (no `HSA_OVERRIDE_GFX_VERSION` needed), about 25 GiB disk, ~6 GB RAM (RSS peak 5.3 GB).
 
 **Install:** `bash scripts/kur_linux_rocm.sh --ace-kok <ACE_KOK>`; add `--ayna hf-mirror` when `huggingface.co` is blocked — files are still verified against the sha256 table, so the mirror cannot inject content, and without the flag that host is not allowed at all. The script clones ACE-Step at the pinned commit, builds the venv, installs the ROCm PyTorch wheel (the same torch version ACE-Step pins for Linux), installs `requirements-rocm-linux.txt`, pins the two packages that otherwise fight each other, downloads and verifies the models, and writes `ayarlar.json` (with `gpu_profil: "buyuk"` on cards with 24 GB or more). Re-run it after an interruption: it continues.
 
@@ -106,6 +106,6 @@ Quality settings do not change on this path: turbo 8 steps, int8 only in the dec
 
 **Limits:** the language model stays off (the DiT-only quality line is the same on every card); exit 7 is normal here, "proven" still needs the 1050 Ti; nothing longer than 300 s was measured on this card.
 
-**Not tested:** `kur_linux_rocm.sh` was not run end to end in one go — I ran its steps by hand in the same order, and the script passed `--kuru` and a syntax check [read]. The download was not exercised against `huggingface.co` (blocked on this machine); the `hf-mirror` path verified 22/22 files by sha256 [measured].
+**Not tested:** `kur_linux_rocm.sh` was not run end to end in one go — I ran its steps by hand in the same order, and the script passed `--kuru` and a syntax check [read]. The download was not exercised against `huggingface.co` (blocked on this machine); the `hf-mirror` path verified 22/22 files by sha256 [user-reported].
 
 Maintainers' note: `kur_linux_rocm.sh --kuru` skips the install steps, but when the ACE-Step folder already exists `git fetch` and `git checkout` still run there and a folder can be created; `modelleri_indir.py --kuru` writes nothing and uses no network [measured: maintainers, 2026-12-02]. `torch==2.10.0` is pinned, `diffusers` and `huggingface_hub` are version ranges, nothing is hash-pinned: the same command can install different packages later (not the same as the sha256 gate of the model downloader).
