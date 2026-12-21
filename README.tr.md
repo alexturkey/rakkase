@@ -79,8 +79,12 @@ X, Instagram ve WhatsApp düz ses dosyası kabul etmiyor. Bu yüzden her `uret` 
 
 Resme tıklayın, 20 saniyelik örnek oynar (Rakkase'nin kendi ürettiği halk tarzı bir Türkçe parçadan kesit; sesi model söylüyor, ses klonu yok).
 
+Rakkase `.wav` dosyasına da panel `.mp4` videosuna da "yapay zekâ üretimi" etiketi yazmaz; yayımlarken müziğin yapay zekâ üretimi olduğunu siz belirtin ([ETHICS.md](ETHICS.md)).
+
 ## Bir şey ters giderse
 Önce [`docs/SORUN_GIDERME.md`](docs/SORUN_GIDERME.md) (ne görürsünüz, ne yapılır) ve [`docs/HATALAR.md`](docs/HATALAR.md) (15 sık hata, 7 yanlış inanç). `rakkase.py uret` çıkış kodları: 0 tamam, 2 plan denetiminde hata ya da motor başlamadı, 3 bir parça başarısız, 4 RAM bekçisi durdurdu, 5 üretim tamam ama arşiv başarısız, 6 `ayarlar.json` eksik ya da yanlış.
+
+Yalnız bu repodaki belgelerde yazan komutları çalıştırın; yorumdaki komut ya da dosyadan emin değilseniz sorun. Bu projenin tek resmî adresi: <https://github.com/alexturkey/rakkase>
 
 ## Klasörler
 

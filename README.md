@@ -79,8 +79,12 @@ X, Instagram and WhatsApp do not accept a plain audio file. So after every `uret
 
 Click the picture to play a 20 second example (a Turkish folk-style excerpt made with Rakkase itself; sung by the model, no voice cloning).
 
+Rakkase writes no "AI-generated" tag into the `.wav` or the panel `.mp4`; when you publish, say that the music is AI-generated ([ETHICS.md](ETHICS.md)).
+
 ## When something goes wrong
 Start with [`docs/SORUN_GIDERME.md`](docs/SORUN_GIDERME.md) (what you see, what to do) and [`docs/HATALAR.md`](docs/HATALAR.md) (15 common mistakes, 7 common wrong beliefs). `rakkase.py uret` exit codes: 0 done, 2 plan check error or engine did not start, 3 a track failed, 4 RAM guard stopped it, 5 done but archive failed, 6 `ayarlar.json` missing or wrong.
+
+Run only the commands written in this repository's documents; if you are unsure about a command or file posted in a comment, ask first. The only official address of this project is <https://github.com/alexturkey/rakkase>
 
 ## Folders
 
