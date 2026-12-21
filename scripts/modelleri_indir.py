@@ -80,12 +80,15 @@ def konak_izinli(host, izinli, sonek, test_host=""):
     return any(h.endswith(s) for s in sonek)
 
 
+AYGIT_ADI = re.compile(r"(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(\..*)?", re.IGNORECASE)
+
+
 def yol_guvenli(hedef_tam, rel):
-    """No absolute path, no .. , no drive letter; must stay under the target folder. / Yol disina cikis yok."""
+    """No absolute path, no .. , no drive letter, no Windows device name or trailing dot; must stay under the target folder. / Yol disina cikis yok."""
     if rel.startswith(("/", "\\")) or ":" in rel or os.path.isabs(rel):
         return False
     for parca in re.split(r"[\/]", rel):
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", parca or ""):
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", parca or "") or parca.endswith(".") or AYGIT_ADI.fullmatch(parca):
             return False
     tam = os.path.normpath(os.path.join(hedef_tam, rel))
     return tam.startswith(os.path.normpath(hedef_tam) + os.sep)

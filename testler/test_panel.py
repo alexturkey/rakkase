@@ -61,7 +61,14 @@ class Panel(unittest.TestCase):
             self.assertEqual(a["codec_name"], "aac")
             self.assertAlmostEqual(float(p["format"]["duration"]), 5.0, delta=0.05)
             self.assertEqual(len(os.listdir(t)), 2, "gecici/artik dosya kalmamali")
-            self.assertNotIn(t.lower(), json.dumps(p).lower(), "mp4 etiketlerine yol sizmamali")
+            # ffprobe'un format.filename alani ona verdigimiz argumanin yankisidir, dosyanin icinde degildir: dosya baytlari ve etiketler denetlenir
+            # ffprobe's format.filename only echoes its own argument: check the file's bytes and the tags instead
+            with open(m, "rb") as f:
+                ham = f.read().lower()
+            etiketler = json.dumps([p["format"].get("tags", {})] + [s.get("tags", {}) for s in p["streams"]], ensure_ascii=False).lower()
+            for iz in {t.lower(), t.lower().replace("\\", "/")}:
+                self.assertNotIn(iz.encode("utf-8"), ham, "mp4 dosyasina yol sizmamali")
+                self.assertNotIn(iz.replace("\\", "\\\\"), etiketler, "mp4 etiketlerine yol sizmamali")
             self.assertEqual({k.lower() for k in p["format"].get("tags", {})} - {"major_brand", "minor_version", "compatible_brands", "encoder"}, set())
 
     def test_bas_sure(self):

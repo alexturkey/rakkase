@@ -47,7 +47,9 @@ function Konak-Izinli([Uri]$u) {
 }
 function Yol-Guvenli([string]$rel) {
     if ($rel -match '^[\\/]' -or $rel -match ':' -or [IO.Path]::IsPathRooted($rel)) { return $false }
-    foreach ($seg in ($rel -split '[\\/]')) { if ($seg -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or $seg -eq '..' -or $seg -match '[. ]$') { return $false } }
+    # Windows aygit adlari (CON.txt dahil) burada reddedilir: yeni Windows surumlerinde GetFullPath bunlari aygita cevirmez, asagidaki on ek denetimi yakalamaz.
+    # Windows device names (also with an extension) are rejected here: newer Windows keeps CON.txt as a normal path, so the prefix check below does not catch it.
+    foreach ($seg in ($rel -split '[\\/]')) { if ($seg -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or $seg -eq '..' -or $seg -match '[. ]$' -or $seg -match '^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(\.|$)') { return $false } }
     $tam = [IO.Path]::GetFullPath((Join-Path $HedefTam $rel))
     return $tam.StartsWith($HedefTam.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
 }

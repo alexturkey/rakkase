@@ -4,6 +4,7 @@ Sunucu yalniz 127.0.0.1; RK_URL_TABAN test kancasi indiriciye 'https://huggingfa
 Kopya klasor: indirici kendi kopyasindan calisir, depoya yazmaz."""
 import hashlib
 import http.server
+import importlib.util
 import json
 import os
 import shutil
@@ -18,6 +19,11 @@ PS = shutil.which("powershell") or "powershell.exe"
 REV = "a" * 40
 ICERIK = b"rakkase-test-" * 100  # 1300 bayt
 SHA = hashlib.sha256(ICERIK).hexdigest()
+
+
+# iki indirici (ps1 ve py) ayni tabloyu reddetmeli / both downloaders must reject the same table
+KOTU_YOLLAR = ("../kacak.bin", "a/../../kacak.bin", "/mutlak.bin", "C:/kacak.bin", "a/b:ads.bin", "a\\..\\b.bin",
+               "//sunucu/pay/x.bin", "iyi/.gizli.bin", "NUL", "iyi/CON.txt", "iyi/a.bin.", "com1.safetensors", "x/Lpt9")
 
 
 class Sunucu(http.server.BaseHTTPRequestHandler):
@@ -165,8 +171,7 @@ class Indirici(unittest.TestCase):
         self.assertEqual(buyuk, [], f"sinirsiz veri yazildi: {ic}")
 
     def test_yol_gecisi_tablosu(self):
-        for kotu in ("../kacak.bin", "a/../../kacak.bin", "/mutlak.bin", "C:/kacak.bin", "a/b:ads.bin", "a\\..\\b.bin",
-                     "//sunucu/pay/x.bin", "iyi/.gizli.bin", "NUL", "iyi/CON.txt", "iyi/a.bin."):
+        for kotu in KOTU_YOLLAR:
             with self.subTest(kotu=kotu):
                 kod, cikti, ic = self.kos([girdi(kotu, url=f"https://huggingface.co/x/resolve/{REV}/iyi/a.bin")])
                 self.assertEqual(kod, 1, f"{kotu!r} reddedilmedi: {cikti}")
@@ -203,6 +208,21 @@ class Indirici(unittest.TestCase):
         kod, cikti, ic = self.kos([girdi("iyi/a.bin", url=f"http://127.0.0.1:{self.port}/resolve/{REV}/iyi/a.bin")], taban=False)
         self.assertEqual(kod, 1, cikti)
         self.assertEqual(ic, {})
+
+
+class IndiriciPyYol(unittest.TestCase):
+    def test_yol_guvenli_tablosu(self):
+        yol = os.path.join(KOK, "scripts", "modelleri_indir.py")
+        spec = importlib.util.spec_from_file_location("modelleri_indir", yol)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        hedef = os.path.join(tempfile.gettempdir(), "rk_hedef")
+        for kotu in KOTU_YOLLAR:
+            with self.subTest(kotu=kotu):
+                self.assertFalse(m.yol_guvenli(hedef, kotu))
+        for iyi in ("iyi/a.bin", "vae/config.json", "console/CONfig.json", "com10.bin"):
+            with self.subTest(iyi=iyi):
+                self.assertTrue(m.yol_guvenli(hedef, iyi))
 
 
 if __name__ == "__main__":
